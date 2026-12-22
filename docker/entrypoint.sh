@@ -158,8 +158,12 @@ case $1 in
         shift
         exec flask swpt_accounts flush_messages $signal_name "$@"
         ;;
-    all)
-        # Spawns all the necessary processes in one container.
+    all | tasks)
+        if [ "$1" = "all" ]; then
+            export SWPT_START_EXTRA_SERVICES=true
+        else
+            export SWPT_START_EXTRA_SERVICES=false
+        fi
         exec supervisord -c "$APP_ROOT_DIR/supervisord.conf"
         ;;
     await_migrations)
